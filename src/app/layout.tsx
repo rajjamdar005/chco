@@ -53,17 +53,17 @@ export default function RootLayout({
         <SpeedInsights />
         {gaMeasurementId && (
           <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
+            <Script id="google-analytics-init" strategy="beforeInteractive">
               {`window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
 window.gtag = gtag;
 gtag('js', new Date());
 gtag('config', ${JSON.stringify(gaMeasurementId)});`}
             </Script>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
           </>
         )}
       </body>

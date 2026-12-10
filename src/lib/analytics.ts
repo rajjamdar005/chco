@@ -3,7 +3,15 @@
 import { track } from '@vercel/analytics';
 
 export type StageMode = 'normal' | 'hot' | 'dark' | 'slam';
-export type ToyAction = 'toss_ball' | 'drop_bone' | 'bark' | 'pet' | 'wake_house';
+export type ToyAction =
+  | 'toss_ball'
+  | 'drop_bone'
+  | 'bark'
+  | 'pet'
+  | 'wake_house'
+  | 'orbit_stage';
+export type SectionId = 'hero' | 'features' | 'sensors' | 'controls' | 'download';
+export type ScrollMilestone = 25 | 50 | 75 | 100;
 
 type EventParams = Record<string, string | number | boolean>;
 
@@ -43,4 +51,16 @@ export function trackCommandCopy(command: string) {
 
 export function trackSoundToggle(muted: boolean) {
   trackEvent('sound_toggle', { muted });
+}
+
+export function trackNavigationClick(label: string, target: string) {
+  trackEvent('nav_click', { label, target });
+}
+
+export function trackSectionView(section: SectionId) {
+  trackEvent('section_view', { section });
+}
+
+export function trackScrollDepth(percent: ScrollMilestone) {
+  trackEvent('scroll_depth', { percent });
 }

@@ -521,7 +521,11 @@ export const Pet3DStage = forwardRef<Pet3DStageHandle, Pet3DStageProps>(
       const onPointerUp = (e: PointerEvent) => {
         if (!isDragging) return;
         isDragging = false;
-        if (!dragMoved) handleTap(e);
+        if (!dragMoved) {
+          handleTap(e);
+        } else {
+          trackToyAction('orbit_stage');
+        }
       };
 
       canvas.addEventListener('pointerdown', onPointerDown);

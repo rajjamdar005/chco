@@ -6,9 +6,14 @@ import { CopyCommand } from '@/components/CopyCommand';
 import { PetSfx } from '@/lib/sfx';
 import {
   trackDmgDownload,
+  trackNavigationClick,
+  trackScrollDepth,
+  trackSectionView,
   trackSoundToggle,
   trackStageMode,
   trackToyAction,
+  type ScrollMilestone,
+  type SectionId,
   type StageMode,
 } from '@/lib/analytics';
 
@@ -75,6 +80,50 @@ export function MacPetLanding() {
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
+  useEffect(() => {
+    const seenSections = new Set<SectionId>();
+    const seenMilestones = new Set<ScrollMilestone>();
+    const milestones: ScrollMilestone[] = [25, 50, 75, 100];
+
+    const sectionEls = Array.from(document.querySelectorAll<HTMLElement>('[data-track-section]'));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const section = entry.target.getAttribute('data-track-section') as SectionId | null;
+          if (section && !seenSections.has(section)) {
+            seenSections.add(section);
+            trackSectionView(section);
+          }
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    for (const el of sectionEls) observer.observe(el);
+
+    const checkScrollDepth = () => {
+      const doc = document.documentElement;
+      const total = doc.scrollHeight;
+      if (total <= 0) return;
+      const reached = ((window.scrollY + window.innerHeight) / total) * 100;
+      for (const milestone of milestones) {
+        if (reached >= milestone && !seenMilestones.has(milestone)) {
+          seenMilestones.add(milestone);
+          trackScrollDepth(milestone);
+        }
+      }
+    };
+
+    checkScrollDepth();
+    window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', checkScrollDepth);
+    };
+  }, []);
+
   return (
     <>
       <div className="ticker" aria-hidden="true">
@@ -94,7 +143,11 @@ export function MacPetLanding() {
 
       <header className="site-header">
         <div className="container nav-inner">
-          <a href="#top" className="brand">
+          <a
+            href="#top"
+            className="brand"
+            onClick={() => trackNavigationClick('brand_logo', '#top')}
+          >
             <img
               src="/assets/macpet-icon.png"
               alt="MacPet app icon"
@@ -106,10 +159,18 @@ export function MacPetLanding() {
           </a>
 
           <nav className="nav-links" aria-label="Primary navigation">
-            <a href="#features">Features</a>
-            <a href="#sensors">Hardware Sensors</a>
-            <a href="#controls">Controls</a>
-            <a href="#download">Download</a>
+            <a href="#features" onClick={() => trackNavigationClick('nav_features', '#features')}>
+              Features
+            </a>
+            <a href="#sensors" onClick={() => trackNavigationClick('nav_sensors', '#sensors')}>
+              Hardware Sensors
+            </a>
+            <a href="#controls" onClick={() => trackNavigationClick('nav_controls', '#controls')}>
+              Controls
+            </a>
+            <a href="#download" onClick={() => trackNavigationClick('nav_download', '#download')}>
+              Download
+            </a>
           </nav>
 
           <div className="nav-actions">
@@ -134,7 +195,7 @@ export function MacPetLanding() {
       </header>
 
       <main id="top">
-        <section className="hero">
+        <section className="hero" data-track-section="hero">
           <div className="container hero-grid">
             <div>
               <div className="eyebrow-row">
@@ -160,7 +221,11 @@ export function MacPetLanding() {
                 >
                   Download MacPet-0.1.0.dmg (1.4 MB)
                 </a>
-                <a href="#features" className="btn">
+                <a
+                  href="#features"
+                  className="btn"
+                  onClick={() => trackNavigationClick('hero_explore_features', '#features')}
+                >
                   Explore Features
                 </a>
               </div>
@@ -277,7 +342,7 @@ export function MacPetLanding() {
           </div>
         </section>
 
-        <section id="features" className="section section-alt">
+        <section id="features" className="section section-alt" data-track-section="features">
           <div className="container">
             <div className="section-header">
               <div>
@@ -348,7 +413,7 @@ export function MacPetLanding() {
           </div>
         </section>
 
-        <section id="sensors" className="section">
+        <section id="sensors" className="section" data-track-section="sensors">
           <div className="container">
             <div className="section-header">
               <div>
@@ -405,7 +470,7 @@ export function MacPetLanding() {
           </div>
         </section>
 
-        <section id="controls" className="section section-alt">
+        <section id="controls" className="section section-alt" data-track-section="controls">
           <div className="container">
             <div className="section-header">
               <div>
@@ -477,7 +542,7 @@ export function MacPetLanding() {
           </div>
         </section>
 
-        <section id="download" className="section">
+        <section id="download" className="section" data-track-section="download">
           <div className="container">
             <div className="download-box">
               <div>
