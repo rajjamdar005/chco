@@ -5,8 +5,24 @@ import { track } from '@vercel/analytics';
 export type StageMode = 'normal' | 'hot' | 'dark' | 'slam';
 export type ToyAction = 'toss_ball' | 'drop_bone' | 'bark' | 'pet' | 'wake_house';
 
+type EventParams = Record<string, string | number | boolean>;
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (command: 'event' | 'config' | 'js', target: string | Date, params?: EventParams) => void;
+  }
+}
+
+function trackEvent(eventName: string, params: EventParams) {
+  track(eventName, params);
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', eventName, params);
+  }
+}
+
 export function trackDmgDownload(source: 'header' | 'hero' | 'download_card') {
-  track('dmg_download', {
+  trackEvent('dmg_download', {
     version: '0.1.0',
     artifact: 'MacPet-0.1.0.dmg',
     source,
@@ -14,17 +30,17 @@ export function trackDmgDownload(source: 'header' | 'hero' | 'download_card') {
 }
 
 export function trackStageMode(mode: StageMode) {
-  track('stage_mode_change', { mode });
+  trackEvent('stage_mode_change', { mode });
 }
 
 export function trackToyAction(action: ToyAction) {
-  track('toy_action', { action });
+  trackEvent('toy_action', { action });
 }
 
 export function trackCommandCopy(command: string) {
-  track('command_copy', { command });
+  trackEvent('command_copy', { command });
 }
 
 export function trackSoundToggle(muted: boolean) {
-  track('sound_toggle', { muted });
+  trackEvent('sound_toggle', { muted });
 }

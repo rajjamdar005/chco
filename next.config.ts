@@ -5,11 +5,11 @@ const isDev = process.env.NODE_ENV === 'development';
 
 const cspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://va.vercel-scripts.com`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://va.vercel-scripts.com https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "img-src 'self' data: blob:",
-  `connect-src 'self'${isDev ? ' ws: wss:' : ''} https://vitals.vercel-insights.com https://va.vercel-scripts.com`,
+  "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
+  `connect-src 'self'${isDev ? ' ws: wss:' : ''} https://vitals.vercel-insights.com https://va.vercel-scripts.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
