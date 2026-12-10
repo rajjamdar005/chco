@@ -501,7 +501,7 @@ export function MacPetLanding() {
                 </div>
 
                 <div className="checksum-box">
-                  <strong>SHA-256:</strong> {DMG_SHA256}
+                  <strong>SHA-256:</strong>
                 </div>
               </div>
 
