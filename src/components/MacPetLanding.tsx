@@ -183,7 +183,7 @@ export function MacPetLanding() {
               {muted ? 'Sound: OFF' : 'Sound: ON'}
             </button>
             <a
-              href="/downloads/MacPet-0.1.0.dmg"
+              href="/api/download?source=header"
               download="MacPet-0.1.0.dmg"
               className="btn btn-sm btn-primary"
               onClick={() => trackDmgDownload('header')}
@@ -214,7 +214,7 @@ export function MacPetLanding() {
 
               <div className="hero-cta">
                 <a
-                  href="/downloads/MacPet-0.1.0.dmg"
+                  href="/api/download?source=hero"
                   download="MacPet-0.1.0.dmg"
                   className="btn btn-primary"
                   onClick={() => trackDmgDownload('hero')}
@@ -556,7 +556,7 @@ export function MacPetLanding() {
 
                 <div className="hero-cta" style={{ marginBottom: 0 }}>
                   <a
-                    href="/downloads/MacPet-0.1.0.dmg"
+                    href="/api/download?source=download_card"
                     download="MacPet-0.1.0.dmg"
                     className="btn btn-primary"
                     onClick={() => trackDmgDownload('download_card')}

@@ -45,6 +45,17 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  outputFileTracingIncludes: {
+    '/api/download': ['./storage/**/*'],
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/downloads/MacPet-0.1.0.dmg',
+        destination: '/api/download?source=direct',
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -56,7 +67,7 @@ const nextConfig: NextConfig = {
         headers: [
           { key: 'Content-Disposition', value: 'attachment' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Cache-Control', value: 'public, max-age=3600, must-revalidate' },
+          { key: 'Cache-Control', value: 'no-store, max-age=0' },
         ],
       },
     ];
