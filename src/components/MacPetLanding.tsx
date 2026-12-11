@@ -543,7 +543,7 @@ export function MacPetLanding() {
         </section>
 
         <section id="download" className="section" data-track-section="download">
-          <div className="container">
+           <div className="container">
             <div className="download-box">
               <div>
                 <span className="pill">Ready for Apple Silicon · macOS 13+</span>
@@ -562,6 +562,17 @@ export function MacPetLanding() {
                     onClick={() => trackDmgDownload('download_card')}
                   >
                     Download MacPet-0.1.0.dmg (1.4 MB)
+                  </a>
+                  <a
+                    href="https://github.com/rajjamdar005/choco"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn"
+                    onClick={() =>
+                      trackNavigationClick('download_github_repo', 'https://github.com/rajjamdar005/choco')
+                    }
+                  >
+                    Open Source Code
                   </a>
                 </div>
 
@@ -600,6 +611,26 @@ export function MacPetLanding() {
           <span>
             <strong>MacPet v0.1.0</strong>
           </span>
+          <div className="footer-links">
+            <a
+              href="mailto:siddhirajjamdar@gmail.com?subject=MacPet%20Feedback"
+              onClick={() =>
+                trackNavigationClick('footer_feedback_email', 'mailto:siddhirajjamdar@gmail.com')
+              }
+            >
+              Feedback: siddhirajjamdar@gmail.com
+            </a>
+            <a
+              href="https://github.com/rajjamdar005/choco"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackNavigationClick('footer_github_repo', 'https://github.com/rajjamdar005/choco')
+              }
+            >
+              Open Source: GitHub
+            </a>
+          </div>
         </div>
       </footer>
     </>
